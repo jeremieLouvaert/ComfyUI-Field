@@ -41,6 +41,13 @@ class FieldCombine:
     CATEGORY = "AKURATE/Fields/Combine"
 
     def execute(self, a, b, operation, blend):
+        if a.ndim == 2:
+            a = a.unsqueeze(0)
+        if b.ndim == 2:
+            b = b.unsqueeze(0)
+        if b.device != a.device:
+            b = b.to(a.device)
+
         # Section 3.4: a is the reference, the output always matches it.
         Ha, Wa = a.shape[1], a.shape[2]
         if b.shape[1] != Ha or b.shape[2] != Wa:

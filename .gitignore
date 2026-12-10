@@ -7,3 +7,4 @@ build/
 
 # working exhibits, not source
 _eyeball/
+_scatter_mask_dryrun/

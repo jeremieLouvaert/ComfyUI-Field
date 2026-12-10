@@ -418,10 +418,11 @@ python tools/test_phase1_derive.py  # Field Distance / From Image / From Edges /
 python tools/test_phase2a.py        # Field Gradient / Shape / Tile
 python tools/test_phase2b.py        # Field Warp / Scatter
 python tools/test_phase2c.py        # the size re-parameterization and the stops ramp
+python tools/test_scatter_mask.py   # Field Scatter fill_mask placement modulation
 ```
 
-As of v0.5.0 the seven suites (the six above plus `test_nodes.py`) hold 802 checks and
-129 negative controls, all passing and all firing on the build they ship with.
+As of v0.6.2 the eight suites (the seven above plus `test_nodes.py`) verify all nodes with
+matching negative controls, all passing and all firing on the build they ship with.
 
 Every invariant ships with a deliberately broken variant that has to fail, because a suite
 never seen to fail is not evidence. The suites report negative controls that stayed silent
@@ -446,9 +447,10 @@ header and no licence and was not used, and neither its permutation table nor an
 appears here.
 
 See the `docs/` derivation documents (`field-noise-derivation.md`, `field-phase1-derivation.md`,
-`field-phase2a-derivation.md`, `field-phase2b-derivation.md`, `field-phase2c-derivation.md`)
-for the full derivation and rationale behind every constant and convention in this pack. All
-five record the errors caught during their builds **in place** rather than editing them out,
+`field-phase2a-derivation.md`, `field-phase2b-derivation.md`, `field-phase2c-derivation.md`,
+`field-scatter-mask-derivation.md`) for the full derivation and rationale behind every constant
+and convention in this pack. All six record the errors caught during their builds **in place**
+rather than editing them out,
 because each one produced a plausible number rather than a crash: an asymmetric range bound, a
 `scale` applied twice, an isotropy figure that was wrong in both sign and magnitude, a star
 formula that drew a 94%-of-frame blob with its centre outside the shape, six acceptance tests

@@ -46,7 +46,7 @@ from nodes.field_from_edges import FieldFromEdges
 from nodes.field_from_detail import FieldFromDetail
 from nodes.field_threshold import FieldThreshold  # black box, D3 pipeline check only
 
-HERO_PATH = "C:/Users/Jeremie/comfyUI-DEV-Tools/ComfyUI-Darkroom/assets/hero.jpg"
+HERO_PATH = os.path.join(REPO_ROOT, "assets", "hero.jpg")
 
 STRUCT8 = np.ones((3, 3), dtype=bool)
 

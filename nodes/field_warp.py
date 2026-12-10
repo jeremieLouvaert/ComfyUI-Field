@@ -147,6 +147,8 @@ class FieldWarp:
 
     def execute(self, field, mode, amount, angle, smooth, samples, slope_mode,
                 warp_source=None):
+        if field.ndim == 2:
+            field = field.unsqueeze(0)
 
         # Spec 1.2: "amount == 0 returns the input bitwise before any work" --
         # structural, ahead of even looking at warp_source or reconciling shapes.
@@ -159,6 +161,10 @@ class FieldWarp:
         # (either side may be batch-1 and broadcast).
         Hf, Wf = field.shape[1], field.shape[2]
         if warp_source is not None:
+            if warp_source.ndim == 2:
+                warp_source = warp_source.unsqueeze(0)
+            if warp_source.device != field.device:
+                warp_source = warp_source.to(field.device)
             Hs, Ws = warp_source.shape[1], warp_source.shape[2]
             if Hs != Hf or Ws != Wf:
                 print(f"[FieldWarp] resizing warp_source from {Ws}x{Hs} to {Wf}x{Hf} (bilinear)")

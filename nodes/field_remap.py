@@ -48,6 +48,8 @@ class FieldRemap:
 
     def execute(self, field, invert, normalize, in_low, in_high, gamma,
                 contrast, pivot, out_low, out_high):
+        if field.ndim == 2:
+            field = field.unsqueeze(0)
         x = field
 
         if invert:

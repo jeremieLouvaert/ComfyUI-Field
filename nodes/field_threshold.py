@@ -43,6 +43,8 @@ class FieldThreshold:
     CATEGORY = "AKURATE/Fields/Reshape"
 
     def execute(self, field, mode, threshold_by, threshold, softness, band_width, levels):
+        if field.ndim == 2:
+            field = field.unsqueeze(0)
         x = field
 
         if mode == "posterize":

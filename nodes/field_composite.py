@@ -42,10 +42,17 @@ class FieldComposite:
                 f"[Field] base/effect batch mismatch: base batch {base.shape[0]}, effect batch {effect.shape[0]}."
             )
 
+        if effect.device != base.device:
+            effect = effect.to(base.device)
+
         H, W = base.shape[1], base.shape[2]
         Bimg = base.shape[0]
 
         m = field
+        if m.ndim == 2:
+            m = m.unsqueeze(0)
+        if m.device != base.device:
+            m = m.to(base.device)
         if m.shape[1] != H or m.shape[2] != W:
             print(f"[Field] resizing field from {m.shape[2]}x{m.shape[1]} to {W}x{H} (bilinear)")
             m = F.interpolate(m.unsqueeze(1), size=(H, W), mode="bilinear", align_corners=False).squeeze(1)

@@ -62,6 +62,8 @@ class FieldDistance:
                 "Install it with: pip install scipy"
             ) from e
 
+        if field.ndim == 2:
+            field = field.unsqueeze(0)
         device = field.device
         B, H, W = field.shape
         S = max(H, W)

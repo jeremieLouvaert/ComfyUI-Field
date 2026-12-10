@@ -137,6 +137,8 @@ class FieldMorphology:
     CATEGORY = "AKURATE/Fields/Refine"
 
     def execute(self, field, operation, radius):
+        if field.ndim == 2:
+            field = field.unsqueeze(0)
         H, W = field.shape[1], field.shape[2]
         S = max(H, W)
         r_px = radius * S

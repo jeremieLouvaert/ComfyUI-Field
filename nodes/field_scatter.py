@@ -387,6 +387,8 @@ class FieldScatter:
             B, H, W = reference_image.shape[0], reference_image.shape[1], reference_image.shape[2]
             device = reference_image.device
         elif reference_mask is not None:
+            if reference_mask.ndim == 2:
+                reference_mask = reference_mask.unsqueeze(0)
             B, H, W = reference_mask.shape[0], reference_mask.shape[1], reference_mask.shape[2]
             device = reference_mask.device
         else:
